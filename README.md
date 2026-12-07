@@ -1,5 +1,7 @@
 # Photoshop 拆层 · Codex Skill
 
+[English](README.en.md)
+
 把海报、电商图、漫画或照片重建成可编辑的 Photoshop PSD。主体可以独立移动，文字可以直接修改，移开对象后能看到重建后的背景。安装一个 `photoshop-layer-split` Skill 即可调用两种流程。
 
 | 用法 | 适合的任务 |
