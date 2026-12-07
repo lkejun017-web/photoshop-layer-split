@@ -25,10 +25,16 @@ function assembleLayers(plan) {
         finally { bg.close(SaveOptions.DONOTSAVECHANGES); }
         app.activeDocument = doc;
         doc.activeLayer.name = plan.backgroundName || "Background";
-        for (var i = 0; i < plan.layers.length; i++) {
-            var item = plan.layers[i], layer;
+        function addLayer(item, parent) {
+            var layer;
+            if (item.type === "group") {
+                layer = parent.layerSets.add();
+                layer.name = item.name;
+                for (var i = 0; i < item.layers.length; i++) addLayer(item.layers[i], layer);
+                return;
+            }
             if (item.type === "text") {
-                layer = doc.artLayers.add();
+                layer = parent.artLayers.add();
                 layer.kind = LayerKind.TEXT;
                 var t = layer.textItem;
                 t.contents = item.text;
@@ -42,7 +48,7 @@ function assembleLayers(plan) {
                 var asset = openCopy(item.path);
                 try {
                     // x,y denote the top-left visible pixel, even for padded PNGs.
-                    layer = asset.activeLayer.duplicate(doc, ElementPlacement.PLACEATBEGINNING);
+                    layer = asset.activeLayer.duplicate(parent, ElementPlacement.PLACEATBEGINNING);
                 } finally { asset.close(SaveOptions.DONOTSAVECHANGES); }
                 app.activeDocument = doc;
                 var bounds = layer.bounds;
@@ -50,8 +56,12 @@ function assembleLayers(plan) {
                                 UnitValue(item.y - bounds[1].as("px"), "px"));
             } else throw Error("Unknown layer type: " + item.type);
             layer.name = item.name;
+            if (item.opacity !== undefined) layer.opacity = item.opacity;
+            if (item.blend === "multiply") layer.blendMode = BlendMode.MULTIPLY;
+            if (item.blend === "screen") layer.blendMode = BlendMode.SCREEN;
             doc.activeLayer = layer;
         }
+        for (var i = 0; i < plan.layers.length; i++) addLayer(plan.layers[i], doc);
         var opts = new PhotoshopSaveOptions();
         opts.layers = true;
         opts.embedColorProfile = true;
