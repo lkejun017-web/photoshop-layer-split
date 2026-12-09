@@ -4,6 +4,12 @@
 
 把海报、电商图、漫画或照片重建成可编辑的 Photoshop PSD。主体可以独立移动，文字可以直接修改，移开对象后能看到重建后的背景。安装一个 `photoshop-layer-split` Skill 即可调用两种流程。
 
+## Photoshop 实机演示
+
+![原图和移动矩形、编辑文字后的 Photoshop 输出](demo/layer-edit.png)
+
+左侧是合成测试原图。右侧是把产出的 PSD 在 Photoshop 中打开，移动橙色矩形并修改原生文字后得到的真实导出。这个演示用预制完整圆形验证遮挡对象的图层结构。
+
 | 用法 | 适合的任务 |
 | --- | --- |
 | **基础拆层** | 分离主体、可读文字和背景。优先保留原图可见像素，可用 Photoshop 选区、蒙版和修复工具。 |
@@ -19,6 +25,10 @@
 
 - **基础拆层**：使用 `$photoshop-layer-split` 把当前图片的主体、可读文字和背景拆开，另存分层 PSD。
 - **完整重建**：使用 `$photoshop-layer-split` 完整重建当前海报。先确认对象和遮挡关系，补全被挡住的主体，把文字做成可编辑图层，导出 PSD 并回读验证。
+
+## 首次连接诊断
+
+在 Skill 目录运行 `node scripts/bridge.mjs doctor basic` 检查桌面 Photoshop 和桥接。完整重建可按流程文档运行 `doctor full` 或 `doctor sam2`。支持本地 stdio MCP 的其他客户端可用 `node scripts/bridge.mjs config` 获取配置示例。客户端需要能启动本地进程并访问桌面 Photoshop，其他客户端未实测。
 
 ## 运行环境
 

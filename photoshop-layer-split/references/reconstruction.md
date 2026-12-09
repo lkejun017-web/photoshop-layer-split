@@ -9,6 +9,15 @@
 - 把当前合成导出为方向和坐标已固定的 RGB 或 RGBA PNG，保留尺寸、分辨率和可兼容的 ICC 配置。工作坐标全部使用该 PNG 的原始像素。用相同色彩空间处理背景和对象候选。保留原文件，另建本轮工作目录，所有临时文件均在其中产生。
 - 视觉分析和生成所用参考只来自本次原图及用户明确给出的参考。每个对象单独登记位置、状态和附着部件，依据当前图片建立计划。
 
+运行环境诊断时替换为实际 Python 路径：
+
+```sh
+node scripts/bridge.mjs doctor full --python /absolute/path/to/python
+node scripts/bridge.mjs doctor sam2 --python /absolute/path/to/python --checkpoint /models/sam2.1_hiera_tiny.pt
+```
+
+诊断会检查模块可发现性、PyTorch 后端是否可用及检查点文件是否存在。图像编辑能力在当前会话内确认。开始生产前仍需核对模型校验值，并用实际输入验证蒙版质量。
+
 ### SAM2 环境
 
 如已有可用模型，直接复用。首次配置可从 [Meta 官方 SAM 2 仓库](https://github.com/facebookresearch/sam2) 安装以下已验证的版本，命令使用无 CUDA 扩展的安装路径。
